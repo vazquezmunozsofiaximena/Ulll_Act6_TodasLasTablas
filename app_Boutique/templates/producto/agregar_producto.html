@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Agregar Producto{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <div class="card shadow p-4 col-md-6 mx-auto">
+
+        <h3 class="text-center mb-3">Agregar Producto</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Nombre:</label>
+                <input type="text" name="nombre" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Descripción:</label>
+                <textarea name="descripcion" class="form-control"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Precio:</label>
+                <input type="number" name="precio" step="0.01" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Stock:</label>
+                <input type="number" name="stock" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Marca:</label>
+                <input type="text" name="marca" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Categoría:</label>
+                <select name="categoria" class="form-select">
+                    {% for c in categorias %}
+                    <option value="{{ c.id }}">{{ c.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Proveedor:</label>
+                <select name="proveedor" class="form-select">
+                    {% for p in proveedores %}
+                    <option value="{{ p.id }}">{{ p.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="text-center">
+                <button class="btn btn-primary px-4">Guardar</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

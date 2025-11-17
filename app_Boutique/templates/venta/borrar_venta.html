@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 text-center">
+  <h4>¿Deseas eliminar esta venta?</h4>
+  <p>
+    <strong>{{ venta.producto.nombre }}</strong> vendida a 
+    <strong>{{ venta.cliente.nombre }} {{ venta.cliente.apellido }}</strong>
+  </p>
+  <form method="POST">
+    {% csrf_token %}
+    <button class="btn btn-danger">Eliminar</button>
+    <a href="{% url 'ver_ventas' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

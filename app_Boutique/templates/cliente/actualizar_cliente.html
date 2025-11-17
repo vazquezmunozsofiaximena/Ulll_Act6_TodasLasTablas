@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <h4>Actualizar Cliente</h4>
+  <form method="POST">
+    {% csrf_token %}
+    <label>Nombre:</label>
+    <input type="text" name="nombre" class="form-control" value="{{ cliente.nombre }}" required>
+    <label>Apellido:</label>
+    <input type="text" name="apellido" class="form-control" value="{{ cliente.apellido }}" required>
+    <label>Teléfono:</label>
+    <input type="text" name="telefono" class="form-control" value="{{ cliente.telefono }}">
+    <label>Dirección:</label>
+    <input type="text" name="direccion" class="form-control" value="{{ cliente.direccion }}">
+    <label>Género:</label>
+    <input type="text" name="genero" class="form-control mb-3" value="{{ cliente.genero }}">
+    <button class="btn btn-primary">Actualizar</button>
+    <a href="{% url 'ver_clientes' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

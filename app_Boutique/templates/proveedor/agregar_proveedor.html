@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Agregar Proveedor{% endblock %}
+
+{% block content %}
+<div class="card p-4 col-md-6 mx-auto">
+
+    <h4 class="mb-4">Agregar nuevo Proveedor</h4>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Nombre:</label>
+            <input type="text" name="nombre" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Contacto:</label>
+            <input type="email" name="contacto" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Teléfono:</label>
+            <input type="text" name="telefono" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Dirección:</label>
+            <input type="text" name="direccion" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">RFC:</label>
+            <input type="text" name="rfc" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a href="{% url 'ver_proveedores' %}" class="btn btn-secondary ms-2">Cancelar</a>
+
+    </form>
+</div>
+{% endblock %}

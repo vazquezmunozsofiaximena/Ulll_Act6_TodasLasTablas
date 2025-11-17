@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <h4>Clientes Registrados</h4>
+  <a href="{% url 'agregar_cliente' %}" class="btn btn-success mb-3">Agregar Cliente</a>
+  <table class="table table-bordered">
+    <thead>
+      <tr><th>Nombre</th><th>Teléfono</th><th>Dirección</th><th>Género</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      {% for c in clientes %}
+      <tr>
+        <td>{{ c.nombre }} {{ c.apellido }}</td>
+        <td>{{ c.telefono }}</td>
+        <td>{{ c.direccion }}</td>
+        <td>{{ c.genero }}</td>
+        <td>
+          <a href="{% url 'actualizar_cliente' c.id %}" class="btn btn-warning btn-sm">Editar</a>
+          <a href="{% url 'borrar_cliente' c.id %}" class="btn btn-danger btn-sm">Borrar</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

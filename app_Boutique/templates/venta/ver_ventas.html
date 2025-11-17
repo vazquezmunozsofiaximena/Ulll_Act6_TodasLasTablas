@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <h4>Ventas Realizadas</h4>
+  <a href="{% url 'agregar_venta' %}" class="btn btn-success mb-3">Registrar Venta</a>
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr><th>Empleado</th><th>Cliente</th><th>Producto</th><th>Fecha</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      {% for v in ventas %}
+      <tr>
+        <td>{{ v.empleado.nombre }}</td>
+        <td>{{ v.cliente.nombre }} {{ v.cliente.apellido }}</td>
+        <td>{{ v.producto.nombre }}</td>
+        <td>fecha: {{ v.fecha }}</td>
+        <td>
+          <a href="{% url 'borrar_venta' v.id %}" class="btn btn-danger btn-sm">Borrar</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

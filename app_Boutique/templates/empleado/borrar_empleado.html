@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 text-center">
+  <h4>¿Deseas eliminar este empleado?</h4>
+  <p><strong>{{ empleado.nombre }}</strong></p>
+  <form method="POST">
+    {% csrf_token %}
+    <button class="btn btn-danger">Eliminar</button>
+    <a href="{% url 'ver_empleados' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}
